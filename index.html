@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Higiene Urbana en Río Cuarto: Redeterminaciones e Intereses 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e8f0f3;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --error-container: #fdecea;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e6f2ec;
+      --warning: #785008;
+      --warning-container: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .tabular {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      max-width: 66ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-sm);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin-bottom: var(--space-lg);
+      max-width: 68ch;
+    }
+
+    /* Index Navigation Strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-num {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Cards and Containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .kpi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box-warning {
+      background: var(--warning-container);
+      border-top: 2px solid var(--tertiary);
+    }
+    .aside-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .tag-chip-secondary {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-chip-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-chip-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--border-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-active:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section 01: Interactive Timeline */
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .timeline-step-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .timeline-step-btn.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1px var(--outline);
+    }
+    .timeline-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+      padding-top: 0.15rem;
+    }
+    .timeline-step-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .timeline-step-brief {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 0.15rem;
+    }
+    .timeline-detail-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .timeline-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .meta-kv-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .meta-kv-val {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    /* Section 02: Explanatory Cards + Trigger Simulator */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .concept-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .concept-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .concept-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .concept-tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .concept-tab-btn.is-active {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--border-control);
+    }
+    .concept-body {
+      min-height: 7.5rem;
+      font-size: 0.95rem;
+    }
+
+    .simulator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: center;
+      margin-top: var(--space-lg);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .slider-row {
+      display: flex;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .num-input {
+      width: 6.5rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      text-align: right;
+    }
+    .sim-output-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sim-metric {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Section 03: Canon Evolution */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      margin-top: var(--space-md);
+    }
+    .budget-bar {
+      display: flex;
+      height: 1.5rem;
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--card-border);
+      margin: var(--space-sm) 0;
+    }
+    .budget-seg-2026 {
+      background: var(--data-2);
+      width: 4.48%;
+      min-width: 12px;
+    }
+    .budget-seg-future {
+      background: var(--data-1);
+      width: 95.52%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:hover td {
+      background: var(--background);
+    }
+    tr.total-row td {
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      font-weight: 700;
+      background: var(--surface-container);
+    }
+
+    /* Section 04: Controls Bar */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+      margin-top: var(--space-md);
+    }
+    .select-input, .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+    }
+    .text-input {
+      padding-right: var(--space-sm);
+      min-width: 14rem;
+    }
+
+    /* Section 05: Quiz */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+    }
+    .quiz-feedback.is-correct {
+      background: var(--positive-container);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      border-left-color: var(--error);
+    }
+
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+    .sources-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .timeline-layout, .simulator-grid, .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .slider-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .num-input {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HEADER / MASTHEAD -->
+    <header id="inicio">
+      <div class="dossier-bar">
+        <span class="dossier-pill">INFORME CONTRACTUAL</span>
+        <span class="dossier-meta">LICITACIÓN PÚBLICA N° 03/2025 · RÍO CUARTO — COTRECO S.A. · ACTUALIZADO DIC 2026</span>
+      </div>
+      <h1 class="title">Higiene Urbana en Río Cuarto: redeterminaciones de precios e intereses por mora (2026)</h1>
+      <p class="standfirst">
+        Guía visual interactiva sobre la adjudicación y firma del contrato de abril de 2026, el mecanismo de actualización desde el mes base de marzo de 2026, el impacto presupuestario de la Redeterminación N° 3 y el análisis de los 13 pagos de intereses tramitados vía FUAP.
+      </p>
+
+      <nav class="toc-strip" aria-label="Índice de secciones">
+        <a class="toc-link" href="#cronologia"><span class="toc-num">01</span> Cronología y precisión documental</a>
+        <a class="toc-link" href="#mecanismo"><span class="toc-num">02</span> Cláusula Quinta y simulador</a>
+        <a class="toc-link" href="#canon"><span class="toc-num">03</span> Canon mensual por rubro</a>
+        <a class="toc-link" href="#intereses"><span class="toc-num">04</span> 13 pagos de intereses (FUAP)</a>
+        <a class="toc-link" href="#autoevaluacion"><span class="toc-num">05</span> Autoevaluación breve</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="figure-card figure-card-compact">
+          <div class="kpi-header">
+            <span class="kpi-label">Canon mensual (oct-2026)</span>
+            <span class="index-num">01</span>
+          </div>
+          <div class="value tabular">$3.334,42 M</div>
+          <div class="kpi-sub">Sube <strong>+$253,35 M (+8,22%)</strong> frente a jul-2026 por Redeterminación N° 3.</div>
+        </div>
+
+        <div class="figure-card figure-card-compact">
+          <div class="kpi-header">
+            <span class="kpi-label">Incremento global Redet. N° 3</span>
+            <span class="index-num">02</span>
+          </div>
+          <div class="value tabular">$16.974,72 M</div>
+          <div class="kpi-sub">Impacto acumulado en <strong>67 meses</strong> remanentes (oct-2026 a abr-2032).</div>
+        </div>
+
+        <div class="figure-card figure-card-compact">
+          <div class="kpi-header">
+            <span class="kpi-label">Remanente contractual</span>
+            <span class="index-num">03</span>
+          </div>
+          <div class="value tabular">$238.410,49 M</div>
+          <div class="kpi-sub">Monto total por ejecutar entre el 1°/10/2026 y el <strong>30/04/2032</strong>.</div>
+        </div>
+
+        <div class="figure-card figure-card-compact">
+          <div class="kpi-header">
+            <span class="kpi-label">Intereses por mora 2026</span>
+            <span class="index-num">04</span>
+          </div>
+          <div class="value tabular">$1.077,57 M</div>
+          <div class="kpi-sub">En <strong>13 órdenes FUAP</strong>; equivale al 32,3% de un mes de canon actualizado.</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: CHRONOLOGY -->
+    <section id="cronologia" class="reveal" aria-labelledby="h-cronologia">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 · CRONOLOGÍA</span>
+        <span class="dossier-meta">DE LA LICITACIÓN 03/2025 A LA REDETERMINACIÓN N° 3 Y VIGENCIA HASTA 2032</span>
+      </div>
+      <h2 id="h-cronologia" class="section-title">El nuevo contrato rige desde abril de 2026 hasta abril de 2032, con tres redeterminaciones en su primer año</h2>
+      <p class="section-lead">
+        Seleccioná cada hito para revisar los actos administrativos, los números de resolución y la articulación entre la adjudicación, la fijación del mes base y las actualizaciones de precios.
+      </p>
+
+      <div class="timeline-layout">
+        <div class="timeline-list" id="timeline-steps" role="tablist" aria-label="Hitos contractuales">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="timeline-detail-panel">
+          <article class="figure-card" id="timeline-detail" aria-live="polite">
+            <!-- Rendered by JS -->
+          </article>
+
+          <aside class="aside-box aside-box-warning">
+            <div class="aside-title">
+              <span class="tag-chip">Precisión documental</span>
+              <span>Abril de 2026 vs. error material de «2025» en algunos vistos</span>
+            </div>
+            <p>
+              La adjudicación a COTRECO S.A. se dispuso por <strong>Resolución N° 1011 del 16 de abril de 2026</strong>, el contrato se firmó el <strong>28 de abril de 2026</strong> y fue visado por <strong>Resolución N° 498 del 28 de abril de 2026</strong>, con vigencia de seis años hasta el <strong>30 de abril de 2032</strong>. En el primer párrafo de los <em>Visto</em> de algunas resoluciones posteriores figura «28 de abril de 2025» por un <strong>error material</strong> de arrastre del año de la licitación (03/2025), desmentido por el propio cuerpo del Acta Acuerdo que confirma todos los actos en <strong>2026</strong>.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: EXPLANATORY CARDS & SIMULATOR -->
+    <section id="mecanismo" class="reveal" aria-labelledby="h-mecanismo">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 · REGLAS CONTRACTUALES</span>
+        <span class="dossier-meta">CLÁUSULA QUINTA · ANEXO IV DEL PLIEGO · ÓRDENES FUAP</span>
+      </div>
+      <h2 id="h-mecanismo" class="section-title">Tres piezas técnicas explican cómo se ajusta el canon y por qué se devengan intereses</h2>
+      <p class="section-lead">
+        Explorá las tarjetas para alternar entre la regla jurídica, su efecto práctico y el respaldo documental, y probá luego el simulador del umbral mínimo del 5,00%.
+      </p>
+
+      <div class="card-grid-3" id="concept-cards">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="figure-card simulator-grid" aria-labelledby="h-simulador">
+        <div>
+          <span class="tag-chip tag-chip-secondary">Simulador interactivo</span>
+          <h3 id="h-simulador" style="font-size: var(--subhead-size); margin-top: var(--space-xs); margin-bottom: var(--space-sm);">
+            Prueba del umbral de redeterminación (≥ 5,00%)
+          </h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            Sobre el canon vigente de julio de 2026 (<strong>$3.081.064.104,89</strong>, Redet. N° 2), la Cláusula Quinta exige que la variación acumulada alcance o supere el 5,00% para habilitar una nueva redeterminación.
+          </p>
+          <div class="input-group" style="margin-top: var(--space-md);">
+            <label class="input-label" for="sim-pct-slider">Variación acumulada de costos (%)</label>
+            <div class="slider-row">
+              <input type="range" id="sim-pct-slider" min="0" max="15" step="0.01" value="8.22" oninput="syncSimFromSlider(this.value)">
+              <input type="number" id="sim-pct-number" class="num-input tabular" min="0" max="15" step="0.01" value="8.22" oninput="syncSimFromNumber(this.value)" aria-label="Porcentaje de variación acumulada">
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn" onclick="applySimPreset(4.50)">4,50% (No activa)</button>
+            <button type="button" class="btn" onclick="applySimPreset(5.00)">5,00% (Umbral)</button>
+            <button type="button" class="btn btn-active" onclick="applySimPreset(8.22)">8,22% (Redet. N° 3 real)</button>
+          </div>
+        </div>
+
+        <div>
+          <div id="sim-status-banner" style="margin-bottom: var(--space-md);"></div>
+          <div class="sim-output-grid">
+            <div class="sim-metric">
+              <span class="meta-kv-label">Incremento mensual</span>
+              <div id="sim-out-inc" class="value tabular" style="font-size: 1.35rem; font-family: var(--font-headline); font-weight: 600;"></div>
+            </div>
+            <div class="sim-metric">
+              <span class="meta-kv-label">Nuevo canon mensual</span>
+              <div id="sim-out-new" class="value tabular" style="font-size: 1.35rem; font-family: var(--font-headline); font-weight: 600;"></div>
+            </div>
+            <div class="sim-metric">
+              <span class="meta-kv-label">Proyección 67 meses</span>
+              <div id="sim-out-global" class="value tabular" style="font-size: 1.35rem; font-family: var(--font-headline); font-weight: 600;"></div>
+            </div>
+          </div>
+          <p id="sim-footnote" style="font-size: 0.82rem; color: var(--on-surface-variant); margin-top: var(--space-sm);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: CANON EVOLUTION BY SERVICE -->
+    <section id="canon" class="reveal" aria-labelledby="h-canon">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 · CANON POR RUBRO</span>
+        <span class="dossier-meta">REDETERMINACIÓN N° 2 (JUL-2026 · RES. N° 1305) VS. REDETERMINACIÓN N° 3 (OCT-2026)</span>
+      </div>
+      <h2 id="h-canon" class="section-title">La Recolección de RSU concentra el 76,96% del canon mensual que escaló a $3.334,42 millones</h2>
+      <p class="section-lead">
+        El aumento del 8,22% aprobado en la Redeterminación N° 3 (retroactivo al 1° de octubre de 2026) se aplicó de manera uniforme sobre los cinco rubros del sistema de higiene urbana.
+      </p>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <h3 style="font-size: var(--subhead-size);">Comparativa por rubro de servicio</h3>
+              <span class="dossier-meta">En millones de pesos argentinos ($ M)</span>
+            </div>
+            <div class="btn-row" role="group" aria-label="Modo de visualización del gráfico de rubros">
+              <button type="button" class="btn btn-active" id="btn-canon-compare" onclick="setCanonChartMode('compare')">Jul vs. Oct</button>
+              <button type="button" class="btn" id="btn-canon-delta" onclick="setCanonChartMode('delta')">Solo incremento</button>
+              <button type="button" class="btn" id="btn-canon-share" onclick="setCanonChartMode('share')">Participación %</button>
+            </div>
+          </div>
+          <div class="chart-box" style="min-height: 360px;">
+            <canvas id="canonChart" aria-label="Gráfico de evolución del canon mensual por rubro"></canvas>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="figure-card">
+            <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">Imputación presupuestaria del incremento global</h3>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+              El incremento global de <strong>$16.974.720.047,07</strong> (Artículo 1° y Cláusula Tercera) se divide entre el cierre del ejercicio 2026 y los presupuestos futuros hasta abril de 2032.
+            </p>
+            <div class="budget-bar" aria-hidden="true">
+              <div class="budget-seg-2026"></div>
+              <div class="budget-seg-future"></div>
+            </div>
+            <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+                <span><span class="tag-chip">4,48%</span> Presupuesto 2026 (oct–dic)</span>
+                <strong class="tabular" style="font-family: var(--font-label);">$760.062.091,66</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+                <span><span class="tag-chip tag-chip-secondary">95,52%</span> Ejercicios futuros (2027–2032)</span>
+                <strong class="tabular" style="font-family: var(--font-label);">$16.214.657.955,41</strong>
+              </div>
+            </div>
+          </div>
+
+          <aside class="aside-box">
+            <div class="aside-title">Lectura crítica del cuadro de Cláusula Primera</div>
+            <p style="font-size: 0.9rem;">
+              En el proyecto de Acta Acuerdo de Redeterminación N° 3, el encabezado de la tabla de Cláusula Primera dice «Precio mensual Redet. Julio-2026», aunque consigna la cifra final de <strong>$3.334.418.135,44</strong>. El <strong>Artículo 2°</strong> aclara de forma unívoca que ese monto es el nuevo valor mensual <em>elevado</em> a partir de octubre de 2026 tras sumar el incremento de <strong>$253.354.030,55 (+8,22%)</strong> al canon vigente de julio (<strong>$3.081.064.104,89</strong>).
+            </p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <h3 style="font-size: var(--subhead-size);">Desglose exacto por rubro: Redet. N° 2 (julio) vs. Redet. N° 3 (octubre 2026)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rubro</th>
+                <th>Servicio</th>
+                <th class="num">Base jul-2026 (Res. 1305)</th>
+                <th class="num">Incremento oct-2026 (+8,22%)</th>
+                <th class="num">Nuevo canon oct-2026</th>
+                <th class="num">Peso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tabular" style="font-family: var(--font-label);">01</td>
+                <td><strong>Recolección de RSU</strong></td>
+                <td class="num">$ 2.371.258.460,55</td>
+                <td class="num">+$ 194.987.143,41</td>
+                <td class="num"><strong>$ 2.566.245.603,96</strong></td>
+                <td class="num">76,96%</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="font-family: var(--font-label);">02</td>
+                <td><strong>Barrido y limpieza de la vía pública</strong></td>
+                <td class="num">$ 466.273.735,43</td>
+                <td class="num">+$ 38.341.406,15</td>
+                <td class="num"><strong>$ 504.615.141,58</strong></td>
+                <td class="num">15,13%</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="font-family: var(--font-label);">05</td>
+                <td><strong>Disposición final de RSU</strong></td>
+                <td class="num">$ 184.620.629,57</td>
+                <td class="num">+$ 15.181.242,27</td>
+                <td class="num"><strong>$ 199.801.871,84</strong></td>
+                <td class="num">5,99%</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="font-family: var(--font-label);">03</td>
+                <td><strong>Caja roll off</strong></td>
+                <td class="num">$ 52.266.712,61</td>
+                <td class="num">+$ 4.297.860,04</td>
+                <td class="num"><strong>$ 56.564.572,65</strong></td>
+                <td class="num">1,70%</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="font-family: var(--font-label);">04</td>
+                <td><strong>Residuos patógenos (retiro y traslado)</strong></td>
+                <td class="num">$ 6.644.566,73</td>
+                <td class="num">+$ 546.378,69</td>
+                <td class="num"><strong>$ 7.190.945,42</strong></td>
+                <td class="num">0,22%</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2">TOTAL MENSUAL AGREGADO (Art. 2° y Cláusula 1°–2°)</td>
+                <td class="num">$ 3.081.064.104,89</td>
+                <td class="num">+$ 253.354.030,55</td>
+                <td class="num">$ 3.334.418.135,44</td>
+                <td class="num">100,00%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: 13 INTEREST PAYMENTS 2026 -->
+    <section id="intereses" class="reveal" aria-labelledby="h-intereses">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 · INTERESES POR MORA 2026</span>
+        <span class="dossier-meta">13 ÓRDENES FUAP · SECRETARÍA DE ECONOMÍA · TOTAL $1.077.570.279,35</span>
+      </div>
+      <h2 id="h-intereses" class="section-title">Los intereses por pago fuera de término se duplicaron entre abril y septiembre hasta superar $1.077 millones</h2>
+      <p class="section-lead">
+        Durante 2026 la Secretaría de Economía tramitó trece resoluciones de pago de intereses (FUAP) a favor de COTRECO S.A. Desde junio, las liquidaciones mensuales superaron un piso de $109 millones por período.
+      </p>
+
+      <div class="kpi-grid" style="margin-top: 0; margin-bottom: var(--space-lg);">
+        <div class="figure-card figure-card-compact">
+          <span class="kpi-label">Pico mensual (sep-2026)</span>
+          <div class="value tabular">$128,92 M</div>
+          <div class="kpi-sub">FUAP 7624 (Res. 17849), duplicando los $64,44 M de abril.</div>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <span class="kpi-label">Salto junio vs. mayo</span>
+          <div class="value tabular">+40,8%</div>
+          <div class="kpi-sub">Subió de $77,89 M (may-26) a $109,65 M (jun-26).</div>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <span class="kpi-label">Doble FUAP en un mismo día</span>
+          <div class="value tabular">$145,80 M</div>
+          <div class="kpi-sub">El 14/10/2026 ingresaron FUAP 7624 (sep) y 7625 (redet. oct).</div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <div>
+            <h3 style="font-size: var(--subhead-size);">Evolución de los 13 pagos FUAP en 2026</h3>
+            <span class="dossier-meta">Barras por orden de pago e ingreso en Economía</span>
+          </div>
+          <div class="btn-row" role="group" aria-label="Vista del gráfico de intereses">
+            <button type="button" class="btn btn-active" id="btn-int-bar" onclick="setInterestChartMode('bar')">Monto por FUAP</button>
+            <button type="button" class="btn" id="btn-int-cum" onclick="setInterestChartMode('cumulative')">Acumulado 2026</button>
+          </div>
+        </div>
+        <div class="chart-box" style="min-height: 360px;">
+          <canvas id="interestChart" aria-label="Gráfico de pagos de intereses 2026 por FUAP"></canvas>
+        </div>
+      </div>
+
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <h3 style="font-size: var(--subhead-size);">Registro completo de las 13 resoluciones FUAP (2026)</h3>
+        <div class="controls-row">
+          <div class="btn-row" id="fuap-filter-pills" role="group" aria-label="Filtros de pagos de intereses">
+            <button type="button" class="btn btn-active" onclick="setFuapFilter('all')">Todos (13)</button>
+            <button type="button" class="btn" onclick="setFuapFilter('h1')">1° Semestre (dic-25 a may-26)</button>
+            <button type="button" class="btn" onclick="setFuapFilter('h2')">2° Semestre (jun-26 a oct-26)</button>
+            <button type="button" class="btn" onclick="setFuapFilter('over100')">Mayores a $100 M (5)</button>
+            <button type="button" class="btn" onclick="setFuapFilter('redet')">Redeterminación (1)</button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
+            <div class="input-group">
+              <label class="input-label" for="fuap-search">Buscar FUAP o período</label>
+              <input type="text" id="fuap-search" class="text-input" placeholder="Ej: 7625, mar-26, 17849…" oninput="renderFuapTable()">
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="fuap-sort">Ordenar por</label>
+              <select id="fuap-sort" class="select-input" onchange="renderFuapTable()">
+                <option value="chrono">Orden cronológico</option>
+                <option value="amount-desc">Mayor monto primero</option>
+                <option value="amount-asc">Menor monto primero</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ingreso</th>
+                <th>Res. Econ.</th>
+                <th>FUAP N°</th>
+                <th>Período</th>
+                <th>Asunto / Concepto</th>
+                <th class="num">Monto ($)</th>
+                <th>Vencimiento</th>
+                <th>Res. / Salida</th>
+              </tr>
+            </thead>
+            <tbody id="fuap-table-body">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SELF-ASSESSMENT -->
+    <section id="autoevaluacion" class="reveal" aria-labelledby="h-quiz">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 · AUTOEVALUACIÓN</span>
+        <span class="dossier-meta">5 PREGUNTAS CLAVE SOBRE EL CONTRATO, REDETERMINACIONES E INTERESES</span>
+      </div>
+      <h2 id="h-quiz" class="section-title">Comprobá tu dominio de los hitos, fórmulas y cifras de 2026</h2>
+      <p class="section-lead">
+        Respondé las cinco preguntas de verificación rápida para validar los datos documentales clave del expediente.
+      </p>
+
+      <div class="quiz-summary-bar" style="margin-bottom: var(--space-lg);">
+        <div>
+          <span class="dossier-meta">Progreso de autoevaluación</span>
+          <div id="quiz-score-text" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.25rem;">
+            0 de 5 respondidas · 0 correctas
+          </div>
+        </div>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz()">Reiniciar autoevaluación</button>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER SOURCES -->
+    <footer class="sources-footer">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-pill">FUENTES DOCUMENTALES</span>
+        <span class="dossier-meta">EXPEDIENTE MUNICIPAL Y REGISTROS ECONÓMICOS 2025–2026</span>
+      </div>
+      <p>Contenido verificado íntegramente sobre la documentación oficial del contrato de Sistema de Higiene Urbana (Licitación Pública N° 03/2025, Municipalidad de Río Cuarto – COTRECO S.A.):</p>
+      <ul class="sources-list">
+        <li>Ordenanza N° 302/25 y Decreto N° 978/25; Resolución de Adjudicación N° 1011 (16/04/2026) y Visado por Resolución N° 498 (28/04/2026).</li>
+        <li>Resolución de Redeterminación de Precios N° 1 y Resolución N° 1305 de Redeterminación de Precios N° 2 (Acta Acuerdo del 18/09/2026, valores a julio de 2026).</li>
+        <li>Planilla de Pago de Intereses 2026 — Secretaría de Economía (13 resoluciones FUAP emitidas entre el 27/01/2026 y el 20/11/2026).</li>
+        <li>Resolución y Anexo I (Acta Acuerdo) de Redeterminación de Precios N° 3 — Expediente N° 33039-C-2026 y Dictamen Fiscal N° 10711 (diciembre de 2026).</li>
+      </ul>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings in backtick literals, no trailing commas)
+    // =========================================================================
+    const timelineMilestones = [
+      {
+        id: `licitacion`,
+        date: `2025`,
+        tag: `Marco normativo`,
+        title: `Ordenanza N° 302/25 y Decreto N° 978/25`,
+        brief: `Aprobación del pliego y llamado a Licitación Pública N° 03/2025.`,
+        resolution: `Ordenanza N° 302/25 · Decreto N° 978/25`,
+        body: `El Concejo Deliberante aprobó el legajo licitatorio mediante la Ordenanza N° 302/25 y el Intendente convocó a la Licitación Pública N° 03/2025 por Decreto N° 978/25 para la prestación del Sistema de Higiene Urbana de la Ciudad de Río Cuarto.`,
+        facts: [
+          { label: `Objeto`, value: `Sistema de Higiene Urbana` },
+          { label: `Procedimiento`, value: `Licitación Pública N° 03/2025` }
+        ]
+      },
+      {
+        id: `mes-base`,
+        date: `Marzo 2026`,
+        tag: `Cláusula Quinta`,
+        title: `Mes base o «cero» para redeterminaciones`,
+        brief: `Fijado por acuerdo de partes como punto de partida de costos.`,
+        resolution: `Cláusula Quinta del Contrato`,
+        body: `Las partes modificaron expresamente el último párrafo del Anexo IV al Pliego y acordaron que el mes base o «cero» a computar para futuras redeterminaciones de precios sería marzo de 2026, unificando la referencia de costos antes del inicio contractual.`,
+        facts: [
+          { label: `Mes de referencia`, value: `Marzo de 2026` },
+          { label: `Umbral de activación`, value: `Variación ≥ 5,00%` }
+        ]
+      },
+      {
+        id: `adjudicacion`,
+        date: `16 abr 2026`,
+        tag: `Adjudicación`,
+        title: `Resolución de Adjudicación N° 1011`,
+        brief: `Adjudicación formal a Compañía de Tratamientos Ecológicos S.A.`,
+        resolution: `Resolución N° 1011 (16/04/2026)`,
+        body: `El Secretario de Obras y Servicios Públicos dictó la Resolución N° 1011 el 16 de abril de 2026, adjudicando los cinco rubros del Sistema de Higiene Urbana a COTRECO S.A. en el marco de la Licitación Pública N° 03/2025.`,
+        facts: [
+          { label: `Adjudicataria`, value: `COTRECO S.A.` },
+          { label: `Fecha exacta`, value: `16 de abril de 2026` }
+        ]
+      },
+      {
+        id: `firma`,
+        date: `28 abr 2026`,
+        tag: `Suscripción y visado`,
+        title: `Firma del Contrato y Visado (Res. N° 498)`,
+        brief: `Inicio de la relación contractual de 6 años hasta abril de 2032.`,
+        resolution: `Resolución N° 498 (28/04/2026)`,
+        body: `El 28 de abril de 2026 se suscribió el Contrato Administrativo (visado ese mismo día por Resolución N° 498), estableciendo la vigencia del servicio hasta el 30 de abril de 2032. Nota: la mención «28 de abril de 2025» en los Visto de resoluciones posteriores responde a un error material de arrastre del año de la licitación.`,
+        facts: [
+          { label: `Firma y visado`, value: `28 de abril de 2026` },
+          { label: `Vigencia hasta`, value: `30 de abril de 2032` }
+        ]
+      },
+      {
+        id: `redet2`,
+        date: `18 sep 2026`,
+        tag: `Redeterminación N° 2`,
+        title: `Resolución N° 1305 (valores a julio 2026)`,
+        brief: `Canon mensual actualizado a $3.081.064.104,89.`,
+        resolution: `Resolución N° 1305 (18/09/2026)`,
+        body: `Tras la Redeterminación N° 1 inicial, el Acta Acuerdo del 18 de septiembre de 2026 —aprobada por Resolución N° 1305— fijó los precios redeterminados a julio de 2026 en $3.081.064.104,89 mensuales, valores que sirvieron luego de base para calcular la Redeterminación N° 3.`,
+        facts: [
+          { label: `Canon jul-2026`, value: `$3.081.064.104,89 / mes` },
+          { label: `Norma aprobatoria`, value: `Resolución N° 1305` }
+        ]
+      },
+      {
+        id: `redet3`,
+        date: `Dic 2026`,
+        tag: `Redeterminación N° 3`,
+        title: `Actualización a octubre 2026 (+8,22%)`,
+        brief: `Solicitud del 03/12/2026, Dictamen Fiscal N° 10711 y giro al Tribunal de Cuentas.`,
+        resolution: `Exp. N° 33039-C-2026 · Dictamen N° 10711`,
+        body: `Solicitada por COTRECO S.A. el 3 de diciembre de 2026 (fs. 198), la variación julio–octubre alcanzó 8,22%. Elevó el canon mensual en +$253.354.030,55 hasta $3.334.418.135,44 desde el 1°/10/2026, generando un incremento global de $16.974.720.047,07 y su envío al Tribunal de Cuentas (art. 100 inc. 2 Carta Orgánica).`,
+        facts: [
+          { label: `Nuevo canon oct-2026`, value: `$3.334.418.135,44 / mes` },
+          { label: `Incremento global`, value: `$16.974.720.047,07` }
+        ]
+      },
+      {
+        id: `cierre`,
+        date: `30 abr 2032`,
+        tag: `Horizonte contractual`,
+        title: `Finalización del contrato vigente`,
+        brief: `Cierre de los 67 meses remanentes computados desde octubre 2026.`,
+        resolution: `Cláusula Cuarta del Acta Acuerdo`,
+        body: `La Cláusula Cuarta consensuó que el monto remanente contractual por ejecutar entre el 1° de octubre de 2026 y el 30 de abril de 2032 (fecha de vencimiento del contrato de seis años) asciende a $238.410.490.805,30.`,
+        facts: [
+          { label: `Plazo remanente`, value: `67 meses (oct-26 a abr-32)` },
+          { label: `Remanente total`, value: `$238.410.490.805,30` }
+        ]
+      }
+    ];
+
+    const conceptCardsData = [
+      {
+        id: `mes-base`,
+        index: `01`,
+        title: `Mes base o «cero» en marzo de 2026`,
+        tabs: [
+          { key: `regla`, label: `Regla` },
+          { key: `practica`, label: `Efecto` },
+          { key: `respaldo`, label: `Norma` }
+        ],
+        content: {
+          regla: `Por la <strong>Cláusula Quinta</strong> del Contrato, las partes modificaron el último párrafo del Anexo IV al Pliego y acordaron que el mes base o «cero» para futuras redeterminaciones es <strong>marzo de 2026</strong>.`,
+          practica: `Aunque el contrato se firmó el 28 de abril de 2026, todos los índices de costos de mano de obra, combustibles, insumos y equipos se miden tomando marzo de 2026 como punto de partida común.`,
+          respaldo: `Citado textualmente en los Considerandos de la Redeterminación N° 3 (Exp. 33039-C-2026): <em>«el mes base a tener en cuenta para futuras redeterminaciones de precio será el mes de MARZO de 2026»</em>.`
+        }
+      },
+      {
+        id: `redet-mecanismo`,
+        index: `02`,
+        title: `Mecanismo y umbral ≥ 5,00%`,
+        tabs: [
+          { key: `regla`, label: `Regla` },
+          { key: `practica`, label: `Efecto` },
+          { key: `respaldo`, label: `Norma` }
+        ],
+        content: {
+          regla: `La redeterminación definitiva solo se activa cuando la variación acumulada del monto a certificar resulta <strong>superior o igual al 5,00%</strong> respecto de los precios contractuales vigentes, según la estructura de costos del Anexo IV.`,
+          practica: `Entre julio y octubre de 2026 se verificó una suba del <strong>8,22%</strong> (por encima del gatillo del 5,00%), lo que habilitó ajustar el canon mensual retroactivo al 1° de octubre y recalcular el remanente por 67 meses.`,
+          respaldo: `Art. 2.7 y Anexo IV del Pliego (Ord. 302/25), verificación técnica de Obras y Servicios Públicos, <strong>Dictamen Fiscal N° 10711</strong> y control del Tribunal de Cuentas (art. 100 inc. 2 Carta Orgánica).`
+        }
+      },
+      {
+        id: `fuap-intereses`,
+        index: `03`,
+        title: `Intereses por mora y órdenes FUAP`,
+        tabs: [
+          { key: `regla`, label: `Regla` },
+          { key: `practica`, label: `Efecto` },
+          { key: `respaldo`, label: `Norma` }
+        ],
+        content: {
+          regla: `Cuando los pagos de prestaciones mensuales o diferencias por redeterminación se abonan fuera de término, la Secretaría de Economía emite resoluciones y formularios <strong>FUAP</strong> para liquidar intereses resarcitorios.`,
+          practica: `En 2026 se emitieron <strong>13 FUAP por $1.077.570.279,35</strong>: 12 cubrieron demoras sobre certificados mensuales (dic-25 a oct-26, con marzo partido en 2 FUAP) y 1 cubrió mora sobre una redeterminación abonada en oct-26 (FUAP 7625).`,
+          respaldo: `Planilla de Pago de Intereses 2026 de Economía: resoluciones N° 17694 a N° 17867, con trámite habitualmente resuelto en 2 a 7 días entre ingreso, resolución y vencimiento.`
+        }
+      }
+    ];
+
+    const canonServices = [
+      { rubro: `01`, name: `Recolección de RSU`, short: `Recolección RSU`, jul: 2371258460.55, inc: 194987143.41, oct: 2566245603.96, share: 76.96 },
+      { rubro: `02`, name: `Barrido y limpieza vía pública`, short: `Barrido y limpieza`, jul: 466273735.43, inc: 38341406.15, oct: 504615141.58, share: 15.13 },
+      { rubro: `05`, name: `Disposición final de RSU`, short: `Disposición final`, jul: 184620629.57, inc: 15181242.27, oct: 199801871.84, share: 5.99 },
+      { rubro: `03`, name: `Caja roll off`, short: `Caja roll off`, jul: 52266712.61, inc: 4297860.04, oct: 56564572.65, share: 1.70 },
+      { rubro: `04`, name: `Residuos patógenos`, short: `Res. patógenos`, jul: 6644566.73, inc: 546378.69, oct: 7190945.42, share: 0.22 }
+    ];
+
+    const fuapPayments = [
+      { id: 1, ingreso: `27/01/2026`, resEcon: `17694`, fuap: `1884`, periodo: `dic-25`, concepto: `Pago de intereses`, monto: 66917483.78, venc: `03/02/2026`, resSalida: `RES: 55`, salida: `29/01/2026`, half: `h1`, type: `servicio` },
+      { id: 2, ingreso: `10/03/2026`, resEcon: `17711`, fuap: `2717`, periodo: `ene-26`, concepto: `Abónese en concepto de intereses`, monto: 83574411.08, venc: `17/03/2026`, resSalida: `RES: 285`, salida: `16/03/2026`, half: `h1`, type: `servicio` },
+      { id: 3, ingreso: `10/03/2026`, resEcon: `17712`, fuap: `2718`, periodo: `feb-26`, concepto: `Abónese en concepto de intereses`, monto: 82148260.10, venc: `17/03/2026`, resSalida: `RES: 286`, salida: `16/03/2026`, half: `h1`, type: `servicio` },
+      { id: 4, ingreso: `07/04/2026`, resEcon: `17723`, fuap: `3184`, periodo: `mar-26 (1/2)`, concepto: `Intereses por pago fuera de término`, monto: 12006950.01, venc: `14/04/2026`, resSalida: `RES: 479`, salida: `13/04/2026`, half: `h1`, type: `servicio` },
+      { id: 5, ingreso: `21/04/2026`, resEcon: `17737`, fuap: `3564`, periodo: `mar-26 (2/2)`, concepto: `Intereses por pago fuera de término`, monto: 72506434.36, venc: `28/04/2026`, resSalida: `RES: 518`, salida: `27/04/2026`, half: `h1`, type: `servicio` },
+      { id: 6, ingreso: `20/05/2026`, resEcon: `17757`, fuap: `4622`, periodo: `abr-26`, concepto: `Abónese por concepto de intereses`, monto: 64438939.77, venc: `28/05/2026`, resSalida: `RES: 646`, salida: `27/05/2026`, half: `h1`, type: `servicio` },
+      { id: 7, ingreso: `29/06/2026`, resEcon: `17781`, fuap: `5687`, periodo: `may-26`, concepto: `Abónese en concepto de intereses`, monto: 77887842.05, venc: `06/07/2026`, resSalida: `RES: 938`, salida: `06/07/2026`, half: `h1`, type: `servicio` },
+      { id: 8, ingreso: `03/08/2026`, resEcon: `17802`, fuap: `6269`, periodo: `jun-26`, concepto: `Abónese en concepto de intereses`, monto: 109649354.20, venc: `10/08/2026`, resSalida: `RES: 1054`, salida: `10/08/2026`, half: `h2`, type: `servicio` },
+      { id: 9, ingreso: `19/08/2026`, resEcon: `17812`, fuap: `6513`, periodo: `jul-26`, concepto: `Intereses por pago fuera de término`, monto: 115392613.46, venc: `26/08/2026`, resSalida: `RES: 1131`, salida: `26/08/2026`, half: `h2`, type: `servicio` },
+      { id: 10, ingreso: `23/09/2026`, resEcon: `17834`, fuap: `7173`, periodo: `ago-26`, concepto: `Intereses por pago fuera de término`, monto: 123120618.80, venc: `30/09/2026`, resSalida: `RES: 1346`, salida: `30/09/2026`, half: `h2`, type: `servicio` },
+      { id: 11, ingreso: `14/10/2026`, resEcon: `17849`, fuap: `7624`, periodo: `sep-26`, concepto: `Intereses pago fuera de término servicio sep/2026`, monto: 128919708.20, venc: `21/10/2026`, resSalida: `RES: 1426`, salida: `20/10/2026`, half: `h2`, type: `servicio` },
+      { id: 12, ingreso: `14/10/2026`, resEcon: `17848`, fuap: `7625`, periodo: `redet. oct-26`, concepto: `Intereses pago fuera de término por redeterminación de precios oct/2026`, monto: 16875979.27, venc: `21/10/2026`, resSalida: `RES: 1427`, salida: `20/10/2026`, half: `h2`, type: `redet` },
+      { id: 13, ingreso: `20/11/2026`, resEcon: `17867`, fuap: `8586`, periodo: `oct-26`, concepto: `Intereses pago fuera de término servicio oct/2026`, monto: 124131684.27, venc: `02/12/2026`, resSalida: `RES: 1687`, salida: `02/12/2026`, half: `h2`, type: `servicio` }
+    ];
+
+    const quizQuestions = [
+      {
+        q: `¿En qué fecha se adjudicó y firmó efectivamente el nuevo contrato de Higiene Urbana (Licitación N° 03/2025) y hasta cuándo rige?`,
+        options: [
+          `Adjudicado el 16/04/2025 y firmado el 28/04/2025, vigente hasta abril de 2031.`,
+          `Adjudicado por Res. N° 1011 el 16/04/2026, firmado y visado por Res. N° 498 el 28/04/2026, vigente hasta el 30/04/2032.`,
+          `Adjudicado en marzo de 2026 y firmado el 18/09/2026 mediante la Resolución N° 1305.`
+        ],
+        correct: 1,
+        explanation: `La adjudicación fue por Resolución N° 1011 del 16 de abril de 2026, y la firma junto al visado (Resolución N° 498) ocurrieron el 28 de abril de 2026, con vigencia hasta el 30 de abril de 2032. La mención a «2025» en algunos Visto es un error material.`
+      },
+      {
+        q: `Según la Cláusula Quinta del Contrato, ¿cuál es el mes base o «cero» y qué porcentaje de variación activa la redeterminación de precios?`,
+        options: [
+          `Mes base marzo de 2026 y umbral de variación acumulada ≥ 5,00%.`,
+          `Mes base abril de 2025 y umbral de variación acumulada ≥ 8,22%.`,
+          `Mes base julio de 2026 y umbral de variación mensual ≥ 3,00%.`
+        ],
+        correct: 0,
+        explanation: `La Cláusula Quinta modificó el Anexo IV del Pliego fijando marzo de 2026 como mes base o «cero», y exige una variación acumulada superior o igual al 5,00% para habilitar cada redeterminación.`
+      },
+      {
+        q: `¿Qué norma aprobó la Redeterminación de Precios N° 2 y qué variación aplicó la Redeterminación N° 3 desde octubre de 2026?`,
+        options: [
+          `La Redet. N° 2 corresponde a la Res. N° 1011 y la Redet. N° 3 aplicó +5,00%.`,
+          `La Redet. N° 2 corresponde a la Res. N° 1305 del 18/09/2026 y la Redet. N° 3 aplicó +8,22% (elevando el canon a $3.334,42 M).`,
+          `La Redet. N° 2 fue aprobada por el Dictamen N° 10711 y la Redet. N° 3 redujo el canon un 4,48%.`
+        ],
+        correct: 1,
+        explanation: `La Redeterminación N° 2 fue aprobada por Resolución N° 1305 del 18 de septiembre de 2026 (valores a julio 2026: $3.081,06 M), y la Redeterminación N° 3 aplicó un +8,22% entre julio y octubre, llevando el canon mensual a $3.334.418.135,44.`
+      },
+      {
+        q: `Dentro de los cinco rubros del sistema de higiene urbana, ¿cuál concentra la mayor proporción del canon mensual?`,
+        options: [
+          `Barrido y limpieza de la vía pública (50,46%).`,
+          `Disposición final de RSU (19,98%).`,
+          `Recolección de RSU ($2.566,25 M en octubre 2026, equivalente al 76,96%).`
+        ],
+        correct: 2,
+        explanation: `Recolección de RSU representa $2.566.245.603,96 sobre un total de $3.334.418.135,44 (el 76,96% del canon), seguida por Barrido y limpieza (15,13%) y Disposición final (5,99%).`
+      },
+      {
+        q: `¿Cuál fue el monto total pagado en intereses por mora (FUAP) en 2026 y qué particularidad tuvo el 14/10/2026?`,
+        options: [
+          `$1.077.570.279,35 en 13 pagos; el 14/10/2026 ingresaron 2 FUAP juntos (7624 por sep-26 y 7625 por mora sobre redeterminación).`,
+          `$760.062.091,66 en 12 pagos; todos correspondieron exclusivamente al servicio mensual de 2026.`,
+          `$253.354.030,55 en 13 pagos; no hubo liquidaciones superiores a $100 millones.`
+        ],
+        correct: 0,
+        explanation: `Las 13 resoluciones FUAP totalizaron $1.077.570.279,35. El 14/10/2026 ingresaron simultáneamente el FUAP 7624 ($128,92 M por sep-26) y el FUAP 7625 ($16,88 M por pago fuera de término de la redeterminación abonada en oct-26).`
+      }
+    ];
+
+    // =========================================================================
+    // STATE & FORMATTING HELPERS
+    // =========================================================================
+    let activeMilestoneId = `adjudicacion`;
+    let conceptTabState = { 'mes-base': `regla`, 'redet-mecanismo': `regla`, 'fuap-intereses': `regla` };
+    let canonChartMode = `compare`;
+    let interestChartMode = `bar`;
+    let activeFuapFilter = `all`;
+    let quizAnswers = {};
+    let canonChartInstance = null;
+    let interestChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatARS(val) {
+      return `$ ` + val.toLocaleString(`es-AR`, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatMillions(val) {
+      return `$ ` + (val / 1e6).toLocaleString(`es-AR`, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` M`;
+    }
+
+    // =========================================================================
+    // SECTION 01: TIMELINE
+    // =========================================================================
+    function selectMilestone(id) {
+      activeMilestoneId = id;
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const listEl = document.getElementById(`timeline-steps`);
+      const detailEl = document.getElementById(`timeline-detail`);
+      if (!listEl || !detailEl) return;
+
+      listEl.innerHTML = timelineMilestones.map((m, idx) => {
+        const isActive = m.id === activeMilestoneId;
+        return `
+          <button
+            type="button"
+            class="timeline-step-btn ${isActive ? `is-active` : ``}"
+            role="tab"
+            aria-selected="${isActive ? `true` : `false`}"
+            onclick="selectMilestone('${m.id}')"
+          >
+            <span class="timeline-date">${m.date}</span>
+            <span>
+              <span class="timeline-step-title">${m.title}</span>
+              <span class="timeline-step-brief">${m.brief}</span>
+            </span>
+          </button>
+        `;
+      }).join(``);
+
+      const currentIdx = timelineMilestones.findIndex(m => m.id === activeMilestoneId);
+      const current = timelineMilestones[currentIdx >= 0 ? currentIdx : 0];
+      const prev = currentIdx > 0 ? timelineMilestones[currentIdx - 1] : null;
+      const next = currentIdx < timelineMilestones.length - 1 ? timelineMilestones[currentIdx + 1] : null;
+
+      detailEl.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="tag-chip tag-chip-secondary">${current.tag}</span>
+          <span class="dossier-meta">Hito 0${currentIdx + 1} de 0${timelineMilestones.length}</span>
+        </div>
+        <h3 style="font-size: var(--headline-size); line-height: 1.15; margin-top: var(--space-sm); margin-bottom: var(--space-xs);">
+          ${current.title}
+        </h3>
+        <div class="dossier-meta" style="margin-bottom: var(--space-md); color: var(--secondary);">${current.resolution}</div>
+        <p>${current.body}</p>
+        <div class="timeline-meta-grid" style="margin-top: var(--space-md);">
+          ${current.facts.map(f => `
+            <div>
+              <span class="meta-kv-label">${f.label}</span>
+              <span class="meta-kv-val tabular">${f.value}</span>
+            </div>
+          `).join(``)}
+        </div>
+        <div class="btn-row" style="justify-content: space-between; margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--card-border);">
+          <button type="button" class="btn" ${prev ? `onclick="selectMilestone('${prev.id}')"` : `disabled`}>
+            &larr; Anterior
+          </button>
+          <button type="button" class="btn btn-primary" ${next ? `onclick="selectMilestone('${next.id}')"` : `disabled`}>
+            Siguiente &rarr;
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 02: EXPLANATORY CARDS & SIMULATOR
+    // =========================================================================
+    function setConceptTab(cardId, tabKey) {
+      conceptTabState[cardId] = tabKey;
+      renderConceptCards();
+    }
+
+    function renderConceptCards() {
+      const container = document.getElementById(`concept-cards`);
+      if (!container) return;
+
+      container.innerHTML = conceptCardsData.map(card => {
+        const activeTab = conceptTabState[card.id] || `regla`;
+        return `
+          <article class="figure-card concept-card">
+            <div>
+              <div class="kpi-header" style="margin-bottom: var(--space-sm);">
+                <span class="dossier-meta">Concepto clave</span>
+                <span class="index-num">${card.index}</span>
+              </div>
+              <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">${card.title}</h3>
+              <div class="concept-tabs" role="tablist" aria-label="Aspectos de ${card.title}">
+                ${card.tabs.map(t => `
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="${activeTab === t.key ? `true` : `false`}"
+                    class="concept-tab-btn ${activeTab === t.key ? `is-active` : ``}"
+                    onclick="setConceptTab('${card.id}', '${t.key}')"
+                  >${t.label}</button>
+                `).join(``)}
+              </div>
+              <div class="concept-body" style="margin-top: var(--space-md);">
+                <p>${card.content[activeTab]}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function syncSimFromSlider(val) {
+      const numEl = document.getElementById(`sim-pct-number`);
+      if (numEl) numEl.value = val;
+      updateSimulator(parseFloat(val));
+    }
+
+    function syncSimFromNumber(val) {
+      let num = parseFloat(val);
+      if (isNaN(num)) num = 0;
+      if (num < 0) num = 0;
+      if (num > 15) num = 15;
+      const sliderEl = document.getElementById(`sim-pct-slider`);
+      if (sliderEl) sliderEl.value = num;
+      updateSimulator(num);
+    }
+
+    function applySimPreset(val) {
+      const sliderEl = document.getElementById(`sim-pct-slider`);
+      const numEl = document.getElementById(`sim-pct-number`);
+      if (sliderEl) sliderEl.value = val;
+      if (numEl) numEl.value = val;
+      updateSimulator(val);
+    }
+
+    function updateSimulator(pct) {
+      if (isNaN(pct)) pct = 8.22;
+      const baseJuly = 3081064104.89;
+      const triggers = pct >= 5.0;
+      const inc = triggers ? baseJuly * (pct / 100) : 0;
+      const newCanon = baseJuly + inc;
+      const global67 = inc * 67;
+
+      const bannerEl = document.getElementById(`sim-status-banner`);
+      const incEl = document.getElementById(`sim-out-inc`);
+      const newEl = document.getElementById(`sim-out-new`);
+      const globalEl = document.getElementById(`sim-out-global`);
+      const footEl = document.getElementById(`sim-footnote`);
+
+      if (bannerEl) {
+        if (triggers) {
+          bannerEl.innerHTML = `<span class="tag-chip tag-chip-positive">Activa redeterminación (≥ 5,00%)</span> <span style="font-size: 0.9rem; margin-left: var(--space-xs);">Con <strong>${pct.toLocaleString(`es-AR`, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</strong> se supera el umbral de Cláusula Quinta.</span>`;
+        } else {
+          bannerEl.innerHTML = `<span class="tag-chip tag-chip-error">No activa (menor al 5,00%)</span> <span style="font-size: 0.9rem; margin-left: var(--space-xs);">Con <strong>${pct.toLocaleString(`es-AR`, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</strong> no alcanza el umbral mínimo; se mantiene el canon vigente.</span>`;
+        }
+      }
+      if (incEl) incEl.textContent = formatMillions(inc);
+      if (newEl) newEl.textContent = formatMillions(newCanon);
+      if (globalEl) globalEl.textContent = formatMillions(global67);
+      if (footEl) {
+        footEl.textContent = triggers
+          ? `Base julio 2026: $3.081,06 M. En la Redet. N° 3 real (8,22%), el incremento exacto con redondeo técnico del Anexo I fue +$253,35 M mensuales y +$16.974,72 M globales.`
+          : `Mientras la variación acumulada de la estructura de costos no alcance el 5,00%, el precio contractual vigente ($3.081,06 M) permanece sin cambios.`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 03: CANON CHART
+    // =========================================================================
+    function setCanonChartMode(mode) {
+      canonChartMode = mode;
+      const ids = { compare: `btn-canon-compare`, delta: `btn-canon-delta`, share: `btn-canon-share` };
+      Object.keys(ids).forEach(k => {
+        const b = document.getElementById(ids[k]);
+        if (b) b.classList.toggle(`btn-active`, k === mode);
+      });
+      renderCanonChart();
+    }
+
+    function renderCanonChart() {
+      const canvas = document.getElementById(`canonChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c3 = getCssToken(`--data-3`);
+      const cContext = getCssToken(`--data-context`);
+      const cText = getCssToken(`--on-surface`);
+      const cMuted = getCssToken(`--on-surface-variant`);
+      const cGrid = getCssToken(`--outline-variant`);
+
+      if (canonChartInstance) {
+        canonChartInstance.destroy();
+      }
+
+      const labels = canonServices.map(s => s.short);
+      let datasets = [];
+      let unitSuffix = ` M`;
+
+      if (canonChartMode === `compare`) {
+        datasets = [
+          {
+            label: `Julio 2026 (Res. 1305)`,
+            data: canonServices.map(s => Number((s.jul / 1e6).toFixed(2))),
+            backgroundColor: cContext,
+            borderRadius: 2
+          },
+          {
+            label: `Octubre 2026 (Redet. N° 3)`,
+            data: canonServices.map(s => Number((s.oct / 1e6).toFixed(2))),
+            backgroundColor: c1,
+            borderRadius: 2
+          }
+        ];
+      } else if (canonChartMode === `delta`) {
+        datasets = [
+          {
+            label: `Incremento mensual (+8,22%) en $ M`,
+            data: canonServices.map(s => Number((s.inc / 1e6).toFixed(2))),
+            backgroundColor: c2,
+            borderRadius: 2
+          }
+        ];
+      } else {
+        unitSuffix = `%`;
+        datasets = [
+          {
+            label: `Participación sobre el canon (%)`,
+            data: canonServices.map(s => s.share),
+            backgroundColor: c3,
+            borderRadius: 2
+          }
+        ];
+      }
+
+      canonChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: { labels, datasets },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: { color: cText, font: { family: `Plus Jakarta Sans`, size: 12, weight: `600` } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const val = ctx.parsed.x;
+                  return `${ctx.dataset.label}: ${val.toLocaleString(`es-AR`, { minimumFractionDigits: 2 })}${unitSuffix}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                font: { family: `Geist Mono`, size: 11 },
+                callback: function(value) {
+                  return value.toLocaleString(`es-AR`) + unitSuffix;
+                }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: cText, font: { family: `Plus Jakarta Sans`, size: 12, weight: `600` } }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // SECTION 04: INTEREST CHART & FUAP TABLE
+    // =========================================================================
+    function setInterestChartMode(mode) {
+      interestChartMode = mode;
+      const bBar = document.getElementById(`btn-int-bar`);
+      const bCum = document.getElementById(`btn-int-cum`);
+      if (bBar) bBar.classList.toggle(`btn-active`, mode === `bar`);
+      if (bCum) bCum.classList.toggle(`btn-active`, mode === `cumulative`);
+      renderInterestChart();
+    }
+
+    function renderInterestChart() {
+      const canvas = document.getElementById(`interestChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c4 = getCssToken(`--data-4`);
+      const cText = getCssToken(`--on-surface`);
+      const cMuted = getCssToken(`--on-surface-variant`);
+      const cGrid = getCssToken(`--outline-variant`);
+
+      if (interestChartInstance) {
+        interestChartInstance.destroy();
+      }
+
+      const labels = fuapPayments.map(p => `${p.periodo} (F.${p.fuap})`);
+
+      if (interestChartMode === `bar`) {
+        const colors = fuapPayments.map(p => p.type === `redet` ? c2 : (p.monto >= 100e6 ? c4 : c1));
+        interestChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels,
+            datasets: [{
+              label: `Monto liquidado ($ millones)`,
+              data: fuapPayments.map(p => Number((p.monto / 1e6).toFixed(2))),
+              backgroundColor: colors,
+              borderRadius: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  afterLabel: function(ctx) {
+                    const row = fuapPayments[ctx.dataIndex];
+                    return `Res. ${row.resEcon} · Ingreso ${row.ingreso}`;
+                  },
+                  label: function(ctx) {
+                    const row = fuapPayments[ctx.dataIndex];
+                    return `Monto: ${formatARS(row.monto)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: cMuted, font: { family: `Geist Mono`, size: 10 }, maxRotation: 40, minRotation: 25 }
+              },
+              y: {
+                grid: { color: cGrid },
+                ticks: {
+                  color: cMuted,
+                  font: { family: `Geist Mono`, size: 11 },
+                  callback: function(value) { return `$${value} M`; }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        let running = 0;
+        const cumData = fuapPayments.map(p => {
+          running += p.monto;
+          return Number((running / 1e6).toFixed(2));
+        });
+        interestChartInstance = new Chart(canvas, {
+          type: `line`,
+          data: {
+            labels,
+            datasets: [{
+              label: `Acumulado anual 2026 ($ millones)`,
+              data: cumData,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 4,
+              pointBackgroundColor: c2,
+              tension: 0.15
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: `top`,
+                align: `start`,
+                labels: { color: cText, font: { family: `Plus Jakarta Sans`, size: 12, weight: `600` } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `Acumulado: $ ${ctx.parsed.y.toLocaleString(`es-AR`, { minimumFractionDigits: 2 })} M`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: cMuted, font: { family: `Geist Mono`, size: 10 }, maxRotation: 40, minRotation: 25 }
+              },
+              y: {
+                grid: { color: cGrid },
+                ticks: {
+                  color: cMuted,
+                  font: { family: `Geist Mono`, size: 11 },
+                  callback: function(value) { return `$${value.toLocaleString(`es-AR`)} M`; }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function setFuapFilter(filterKey) {
+      activeFuapFilter = filterKey;
+      const pills = document.querySelectorAll(`#fuap-filter-pills button`);
+      const keys = [`all`, `h1`, `h2`, `over100`, `redet`];
+      pills.forEach((btn, i) => {
+        btn.classList.toggle(`btn-active`, keys[i] === filterKey);
+      });
+      renderFuapTable();
+    }
+
+    function renderFuapTable() {
+      const tbody = document.getElementById(`fuap-table-body`);
+      const searchEl = document.getElementById(`fuap-search`);
+      const sortEl = document.getElementById(`fuap-sort`);
+      if (!tbody) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const sortMode = sortEl ? sortEl.value : `chrono`;
+
+      let rows = fuapPayments.filter(p => {
+        if (activeFuapFilter === `h1` && p.half !== `h1`) return false;
+        if (activeFuapFilter === `h2` && p.half !== `h2`) return false;
+        if (activeFuapFilter === `over100` && p.monto < 100e6) return false;
+        if (activeFuapFilter === `redet` && p.type !== `redet`) return false;
+        if (query) {
+          const hay = `${p.fuap} ${p.resEcon} ${p.periodo} ${p.concepto} ${p.ingreso}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (sortMode === `amount-desc`) {
+        rows = rows.slice().sort((a, b) => b.monto - a.monto);
+      } else if (sortMode === `amount-asc`) {
+        rows = rows.slice().sort((a, b) => a.monto - b.monto);
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: var(--space-lg); color: var(--on-surface-variant);">
+              No hay órdenes FUAP que coincidan con el filtro o búsqueda ingresada.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const subtotal = rows.reduce((acc, r) => acc + r.monto, 0);
+      const htmlRows = rows.map(r => `
+        <tr>
+          <td class="tabular" style="font-family: var(--font-label); white-space: nowrap;">${r.ingreso}</td>
+          <td class="tabular" style="font-family: var(--font-label);">${r.resEcon}</td>
+          <td class="tabular" style="font-family: var(--font-label); font-weight: 600;">${r.fuap}</td>
+          <td>
+            <span class="tag-chip ${r.type === `redet` ? `` : `tag-chip-secondary`}">${r.periodo}</span>
+          </td>
+          <td>${r.concepto}</td>
+          <td class="num"><strong>${formatARS(r.monto)}</strong></td>
+          <td class="tabular" style="font-family: var(--font-label); white-space: nowrap;">${r.venc}</td>
+          <td class="tabular" style="font-family: var(--font-label); white-space: nowrap;">${r.resSalida} · ${r.salida}</td>
+        </tr>
+      `).join(``);
+
+      const summaryRow = `
+        <tr class="total-row">
+          <td colspan="5">SUBTOTAL SELECCIÓN (${rows.length} ${rows.length === 1 ? `orden FUAP` : `órdenes FUAP`})</td>
+          <td class="num">${formatARS(subtotal)}</td>
+          <td colspan="2" style="font-family: var(--font-label); font-size: 0.78rem; color: var(--on-surface-variant);">
+            ${((subtotal / 1077570279.35) * 100).toLocaleString(`es-AR`, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% del total 2026
+          </td>
+        </tr>
+      `;
+
+      tbody.innerHTML = htmlRows + summaryRow;
+    }
+
+    // =========================================================================
+    // SECTION 05: QUIZ
+    // =========================================================================
+    function answerQuiz(qIdx, optIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const scoreEl = document.getElementById(`quiz-score-text`);
+      if (!container) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      container.innerHTML = quizQuestions.map((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const isAnswered = chosen !== undefined;
+        if (isAnswered) {
+          answeredCount++;
+          if (chosen === item.correct) correctCount++;
+        }
+
+        const optionsHtml = item.options.map((optText, oIdx) => {
+          let extraClass = ``;
+          if (isAnswered) {
+            if (oIdx === item.correct) extraClass = `is-correct`;
+            else if (oIdx === chosen) extraClass = `is-wrong`;
+          }
+          return `
+            <button
+              type="button"
+              class="btn quiz-opt-btn ${extraClass}"
+              ${isAnswered ? `disabled` : ``}
+              onclick="answerQuiz(${qIdx}, ${oIdx})"
+            >
+              <span class="index-num" style="margin-right: var(--space-sm);">${String.fromCharCode(65 + oIdx)}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = isAnswered ? `
+          <div class="quiz-feedback ${chosen === item.correct ? `is-correct` : `is-wrong`}">
+            <strong>${chosen === item.correct ? `Respuesta correcta.` : `Revisar dato documental.`}</strong> ${item.explanation}
+          </div>
+        ` : ``;
+
+        return `
+          <article class="figure-card quiz-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="dossier-meta">Pregunta 0${qIdx + 1}</span>
+              ${isAnswered ? `<span class="tag-chip ${chosen === item.correct ? `tag-chip-positive` : `tag-chip-error`}">${chosen === item.correct ? `Correcta` : `Incorrecta`}</span>` : ``}
+            </div>
+            <h3 style="font-size: var(--subhead-size); line-height: 1.3;">${item.q}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      if (scoreEl) {
+        scoreEl.textContent = `${answeredCount} de ${quizQuestions.length} respondidas · ${correctCount} ${correctCount === 1 ? `correcta` : `correctas`}`;
+      }
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INIT
+    // =========================================================================
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => observer.observe(el));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderTimeline();
+      renderConceptCards();
+      updateSimulator(8.22);
+      renderCanonChart();
+      renderInterestChart();
+      renderFuapTable();
+      renderQuiz();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
